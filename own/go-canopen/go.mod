@@ -4,5 +4,5 @@ go 1.26.0
 
 require (
 	github.com/otfabric/go-canbus v0.11.1
-	github.com/otfabric/go-canopen v0.7.2
+	github.com/otfabric/go-canopen v0.8.0
 )
