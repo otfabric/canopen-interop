@@ -489,16 +489,7 @@ func cmdMPDOReceive(args []string) error {
 		return fmt.Errorf("RPDO 1 is not an MPDO consumer")
 	}
 	writes := make(chan map[string]any, 256)
-	stop := d.Watch(func(v *od.Variable, data []byte) {
-		if v.Index < 0x2000 {
-			return
-		}
-		select {
-		case writes <- event("mpdo", "node", int(id), "index", hexIndex(v.Index), "subindex", int(v.SubIndex), "data", hexData(data)):
-		default:
-		}
-	})
-	defer stop()
+	defer writeEvents(d, id, writes)()
 	emit(event("ready"))
 	received := 0
 	for received < count {
@@ -513,6 +504,32 @@ func cmdMPDOReceive(args []string) error {
 	}
 	emit(result("mpdo-receive", "received", received, "complete", true))
 	return nil
+}
+
+// writeEvents sends an mpdo event to out for every remote write of an
+// object from 0x2000 (dropped when out is full) until the returned
+// function is called. Write hooks run once per write; a watcher
+// (od.Watch) is called once for a sub-object written again before it
+// ran, with the latest value, so it would undercount.
+func writeEvents(d *od.Dictionary, id canopen.NodeID, out chan<- map[string]any) (stop func()) {
+	write := func(v *od.Variable, data []byte) error {
+		select {
+		case out <- event("mpdo", "node", int(id), "index", hexIndex(v.Index), "subindex", int(v.SubIndex), "data", hexData(data)):
+		default:
+		}
+		return nil
+	}
+	var removes []func()
+	for _, obj := range d.Objects() {
+		if obj.Index >= 0x2000 {
+			removes = append(removes, d.OnWrite(obj.Index, -1, write))
+		}
+	}
+	return func() {
+		for _, r := range removes {
+			r()
+		}
+	}
 }
 
 func firstOr(g []string, i int) string {
