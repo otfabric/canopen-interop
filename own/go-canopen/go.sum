@@ -1,4 +1,4 @@
 github.com/otfabric/go-canbus v0.12.0 h1:1C4US57byAV5qpesaeJ6A3L292tEoacxnPZkee3R0+U=
 github.com/otfabric/go-canbus v0.12.0/go.mod h1:lRw3xLmveRdAIPB9gVPYAymEQ0XI9oVCDYhfHr2NzJ4=
-github.com/otfabric/go-canopen v0.10.0 h1:J9wmI5C2QwBETrdFWexc5x1F2iEp5kQkJMWS8tXgXb0=
-github.com/otfabric/go-canopen v0.10.0/go.mod h1:Yv/3GuYh7+6mRBwsVJsBfX8hAza/emNm3JakAnWGcj8=
+github.com/otfabric/go-canopen v0.10.1 h1:YJ6vdkuDznHRNDYlfHpvVT57srSwC0L8068fk7FTUHs=
+github.com/otfabric/go-canopen v0.10.1/go.mod h1:Yv/3GuYh7+6mRBwsVJsBfX8hAza/emNm3JakAnWGcj8=
