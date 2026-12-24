@@ -7,6 +7,19 @@ or `major`), or push the tag: it builds and self-tests every image
 natively on amd64 and arm64, pushes `<image>:vX.Y.Z-<arch>`, joins them into
 the multi-arch `<image>:vX.Y.Z` and publishes the release with the digests.
 
+## v0.4.2
+
+**Date:** 2026-12-24
+**Previous release:** v0.4.1
+
+Container contract 1.2 unchanged: the images behave as in v0.4.1, on current base images.
+
+### Changed
+
+- The base images (`debian:bookworm-slim`, `python:3.12-slim-bookworm`, and the .NET SDK image that builds the CANopenNode object dictionary) are pinned to their current digests. python canopen, Lely and CANopenNode stay at the pins of v0.4.1.
+- `own/go-canopen` (not in this release) builds against go-canopen v0.12.0 and go-canbus v0.15.0 locally; the image takes the latest go-canopen release, as before.
+
+---
 ## v0.4.1
 
 **Date:** 2026-11-16
