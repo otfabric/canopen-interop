@@ -15,7 +15,7 @@
 
 ARG BASE_REGISTRY=docker.io/library
 
-FROM ${BASE_REGISTRY}/debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8 AS build
+FROM ${BASE_REGISTRY}/debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS build
 ARG LELY_VERSION=v2.3.5
 ARG LELY_SHA256=38bd773ae92bb59087759696cede81ca825577fa3ee09c67ae126c0238ee1ce8
 RUN apt-get update \
@@ -41,7 +41,7 @@ RUN mkdir -p /opt/lely/bin && g++ -std=c++14 -O2 -Wall -o /opt/lely/bin/lely-coi
         $(PKG_CONFIG_PATH=/opt/lely/lib/pkgconfig pkg-config --cflags --libs liblely-coapp) \
         -Wl,-rpath,/opt/lely/lib
 
-FROM ${BASE_REGISTRY}/python:3.12-slim-bookworm@sha256:6dd8b6dab6b3adc7812bab69eca5dbdc1a5cc690ad28306d234ffb4ef8ac9753
+FROM ${BASE_REGISTRY}/python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
 ARG ADAPTER_VERSION=dev
 ENV UPSTREAM_VERSION=v2.3.5 \
     UPSTREAM_REVISION=9e3267d26018f6f6babd50786f6ae2af89cc57ea \
